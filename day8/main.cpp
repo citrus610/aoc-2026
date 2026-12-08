@@ -25,17 +25,28 @@ std::string password(std::string seed, i64 start, i64 count) {
     return result;
 }
 
-void part_1() {
-    std::cout << password("mqgvswdt", 1243, 16) << std::endl;
-}
-
-void part_2() {
-    std::cout << password("mqgvswdt", 100000000000000 + 1243, 16) << std::endl;
-}
-
 int main() {
-    part_1();
-    part_2();
+    auto input = std::ifstream("input.txt");
+    std::string line;
+    std::string none;
+    std::string seed;
+    i64 start;
+    i64 count;
+
+    std::getline(input, line);
+    std::stringstream ss1(line);
+    ss1 >> none >> seed;
+
+    std::getline(input, line);
+    std::stringstream ss2(line);
+    ss2 >> none >> none >> start;
+
+    std::getline(input, line);
+    std::stringstream ss3(line);
+    ss3 >> none >> none >> count;
+
+    std::cout << password(seed, start, count) << std::endl;
+    std::cout << password(seed, start + 100000000000000, count) << std::endl;
 
     return 0;
 }
